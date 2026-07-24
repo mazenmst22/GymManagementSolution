@@ -13,9 +13,9 @@ namespace GymManagement.DAL.Repositories.Classes
     public class PlanRepository : IPlanRepository
     {
         private readonly GymDbContext _context;
-        public PlanRepository()
+        public PlanRepository(GymDbContext gymDbContext)
         {
-            _context = new GymDbContext();
+            _context = gymDbContext;
         }
 
         public  async Task<IEnumerable<Plan>> GetAllAsync(bool tracking = false, CancellationToken ct = default) 

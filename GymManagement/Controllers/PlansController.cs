@@ -10,9 +10,9 @@ namespace GymManagement.Controllers
     {
         //private readonly GymDbContext _context = new GymDbContext();
         private readonly IPlanRepository _planRepository;
-        public PlansController()
+        public PlansController(IPlanRepository planRepository)  //Asking CLR  to  inject object
         {
-            _planRepository = new PlanRepository();
+            _planRepository = planRepository;
         }
         public async Task<IActionResult> Index(CancellationToken ct=default)
         {
