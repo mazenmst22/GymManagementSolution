@@ -10,5 +10,7 @@ namespace GymManagement.DAL.Models
     {
         public string CategoryName { get; set; }
 
+        public ICollection<Session> Sessions { get; set; }
+
     }
 }

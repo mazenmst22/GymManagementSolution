@@ -1,6 +1,7 @@
 ﻿using GymManagement.DAL.Repositories.Classes;
 using GymManagement.DAL.Repositories.Interfaces;
 using GymManagement.DbContexts;
+using GymManagement.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -9,8 +10,8 @@ namespace GymManagement.Controllers
     public class PlansController : Controller
     {
         //private readonly GymDbContext _context = new GymDbContext();
-        private readonly IPlanRepository _planRepository;
-        public PlansController(IPlanRepository planRepository)  //Asking CLR  to  inject object
+        private readonly IGenericRepository<Plan> _planRepository;
+        public PlansController(IGenericRepository<Plan> planRepository)  //Asking CLR  to  inject object
         {
             _planRepository = planRepository;
         }
